@@ -24,6 +24,7 @@ from src.data.tokenization import (
 from src.mitigation.apply import resolve_mitigation_config, apply_mitigations
 from src.training.model import load_tokenizer, load_model, prepare_lora, compute_metrics
 from src.training.train import create_training_arguments, create_experiment_trainer, set_deterministic_seed
+from src.training.loss_diagnostics import save_training_loss_diagnostics
 
 from src.evaluation.saving import save_json, _json_values
 from src.evaluation.pipeline import evaluate, evaluate_checkpoints
@@ -355,6 +356,11 @@ def run_experiment(config, experiment_name, results_root="results"):
 
         #train and save
         outcome = trainer.train()
+        save_training_loss_diagnostics(
+            trainer.state.log_history,
+            run_dir,
+            clp_enabled=config["mitigation"]["clp"]["enabled"],
+        )
         trainer.save_model(str(run_dir / "model"))
         tokenizer.save_pretrained(str(run_dir / "model"))
         trainer.save_state()

@@ -156,8 +156,10 @@ class CLPTrainer(Trainer):
         # Trainer handles scaling for gradient accumulation; no item-count kwarg
         # is forwarded to BERT/PEFT, since we compute a mean loss ourselves.
         self.model_accepts_loss_kwargs = False
-        #for loss diognostic
         self.compute_pairing_at_zero = compute_pairing_at_zero
+        self._loss_component_sums = None
+        self._loss_component_batches = 0
+        self._clp_loss_batches = 0
 
     def compute_loss(self, model, inputs, return_outputs=False,
                      num_items_in_batch=None):
@@ -180,7 +182,8 @@ class CLPTrainer(Trainer):
             raise ValueError(
                 f"Inkompatible Shapes: logits={logits.shape}, labels={labels.shape}"
             )
-        loss = F.cross_entropy(logits.float(), labels.long())
+        ce_loss = F.cross_entropy(logits.float(), labels.long())
+        pairing = None
 
         if (
             model.training 
@@ -193,8 +196,50 @@ class CLPTrainer(Trainer):
             swapped_logits = model(**swapped_inputs).logits
 
             pairing = counterfactual_pairing_loss(logits[clp_indices], swapped_logits)
-            loss = loss + self.clp_lambda * pairing
+
+        weighted_pairing = (
+            self.clp_lambda * pairing if pairing is not None else ce_loss.new_zeros(())
+        )
+        loss = ce_loss + weighted_pairing
+
+        # Keep detached microbatch means for the next Hugging Face training log.
+        # Validation/prediction losses must not enter the training diagnostics.
+        if model.training:
+            detached_components = {
+                "ce_loss": ce_loss.detach().float(),
+                "clp_loss": ce_loss.detach().new_zeros(()),
+                "weighted_clp_loss": weighted_pairing.detach().float(),
+                "total_loss": loss.detach().float(),
+            }
+            if self._loss_component_sums is None:
+                self._loss_component_sums = detached_components
+            else:
+                for key, value in detached_components.items():
+                    self._loss_component_sums[key] += value
+            self._loss_component_batches += 1
+            if pairing is not None:
+                self._loss_component_sums["clp_loss"] += pairing.detach().float()
+                self._clp_loss_batches += 1
         return (loss, outputs) if return_outputs else loss
+
+    def log(self, logs, *args, **kwargs):
+        """Add averaged loss components to the regular Trainer log entries."""
+        logs = dict(logs)
+        if "loss" in logs and "eval_loss" not in logs and self._loss_component_batches:
+            n_batches = self._loss_component_batches
+            logs["ce_loss"] = self._loss_component_sums["ce_loss"].item() / n_batches
+            logs["weighted_clp_loss"] = (
+                self._loss_component_sums["weighted_clp_loss"].item() / n_batches
+            )
+            logs["total_loss"] = self._loss_component_sums["total_loss"].item() / n_batches
+            if self._clp_loss_batches:
+                logs["clp_loss"] = (
+                    self._loss_component_sums["clp_loss"].item() / self._clp_loss_batches
+                )
+            self._loss_component_sums = None
+            self._loss_component_batches = 0
+            self._clp_loss_batches = 0
+        return super().log(logs, *args, **kwargs)
 
     def prediction_step(self, model, inputs, prediction_loss_only, ignore_keys=None):
         # Also allow unlabeled prediction: no CLP keys reach model.forward().
