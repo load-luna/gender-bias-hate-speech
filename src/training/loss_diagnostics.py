@@ -49,6 +49,7 @@ def save_training_loss_diagnostics(log_history, output_dir, *, clp_enabled=False
 
     x_column = "epoch" if frame["epoch"].notna().all() else "step"
     x_label = "Epoch" if x_column == "epoch" else "Training step"
+    x_values = pd.to_numeric(frame[x_column], errors="coerce").to_numpy(dtype=float)
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 
     contribution_columns = (
@@ -57,18 +58,18 @@ def save_training_loss_diagnostics(log_history, output_dir, *, clp_enabled=False
         ("total_loss", "Gesamt-Loss"),
     )
     for column, label in contribution_columns:
-        values = pd.to_numeric(frame[column], errors="coerce")
-        if values.notna().any():
-            axes[0].plot(frame[x_column], values, marker="o", label=label)
+        values = pd.to_numeric(frame[column], errors="coerce").to_numpy(dtype=float)
+        if pd.notna(values).any():
+            axes[0].plot(x_values, values, marker="o", label=label)
     axes[0].set_title("Beitrag zur Gesamt-Loss")
     axes[0].set_xlabel(x_label)
     axes[0].set_ylabel("Loss")
     axes[0].grid(True, alpha=0.3)
     axes[0].legend()
 
-    raw_clp = pd.to_numeric(frame["clp_loss"], errors="coerce")
-    if raw_clp.notna().any():
-        axes[1].plot(frame[x_column], raw_clp, marker="o", color="tab:orange")
+    raw_clp = pd.to_numeric(frame["clp_loss"], errors="coerce").to_numpy(dtype=float)
+    if pd.notna(raw_clp).any():
+        axes[1].plot(x_values, raw_clp, marker="o", color="tab:orange")
         axes[1].set_ylabel("CLP-Loss vor Gewichtung")
     else:
         axes[1].text(

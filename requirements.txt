@@ -1,17 +1,26 @@
-torch
-transformers
-datasets
-evaluate
-accelerate
-scikit-learn
-pandas
-numpy
-matplotlib
-seaborn
-pyyaml
-jupyter
-jupyterlab
-tqdm
-peft
-kagglehub
+# PyTorch is installed separately using the wheel that matches the machine's
+# CUDA/CPU setup. Megamouth provides torch 2.1.1+cu121.
+
+# Hugging Face versions that worked with Megamouth's Python 3.10/PyTorch 2.1.1.
+transformers==4.46.3
+peft==0.13.2
+datasets==3.1.0
+accelerate==1.1.1
+huggingface-hub==0.26.2
+tokenizers==0.20.3
+
+# Numeric, evaluation, and plotting dependencies.
+numpy==1.26.4
+# scipy.stats.bootstrap(..., rng=...) requires SciPy 1.15 or newer.
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib>=3.6,<4
+seaborn==0.13.2
+PyYAML
+
+# Notebook and data-source utilities.
+jupyter==1.1.1
+jupyterlab==4.6.7
 ipywidgets
+kagglehub==1.0.2
