@@ -1,0 +1,71 @@
+{
+  "best_metric": 0.8909328111632964,
+  "best_model_checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-3410",
+  "epoch": 2.0,
+  "eval_steps": 500,
+  "global_step": 3410,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 1.0,
+      "grad_norm": 2.0924103260040283,
+      "learning_rate": 4.3807810894141835e-05,
+      "loss": 0.4194,
+      "step": 1705
+    },
+    {
+      "epoch": 1.0,
+      "eval_accuracy": 0.8829500725088046,
+      "eval_f1_macro": 0.8814217623113421,
+      "eval_f1_score": 0.8834827499681392,
+      "eval_loss": 0.2831920385360718,
+      "eval_roc_auc": 0.9488978723912939,
+      "eval_runtime": 37.1683,
+      "eval_samples_per_second": 129.869,
+      "eval_steps_per_second": 4.063,
+      "step": 1705
+    },
+    {
+      "epoch": 2.0,
+      "grad_norm": 2.638538122177124,
+      "learning_rate": 3.504624871531347e-05,
+      "loss": 0.2896,
+      "step": 3410
+    },
+    {
+      "epoch": 2.0,
+      "eval_accuracy": 0.8922726331054485,
+      "eval_f1_macro": 0.8909328111632964,
+      "eval_f1_score": 0.8927835184815214,
+      "eval_loss": 0.26665234565734863,
+      "eval_roc_auc": 0.955451500689467,
+      "eval_runtime": 37.1853,
+      "eval_samples_per_second": 129.809,
+      "eval_steps_per_second": 4.061,
+      "step": 3410
+    }
+  ],
+  "logging_steps": 500,
+  "max_steps": 10230,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 6,
+  "save_steps": 500,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": false
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 1.4453396660895744e+16,
+  "train_batch_size": 16,
+  "trial_name": null,
+  "trial_params": null
+}

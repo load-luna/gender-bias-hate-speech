@@ -1,119 +1,110 @@
-# Analyse und Reduktion von Gender Bias in Hate-Speech-Klassifikationsmodellen
+# Gender Bias in Hate-Speech-Klassifikation
 
-Dieses Repository enthält die Codebasis, Notebooks, Konfigurationen und Ergebnisse
-für eine Bachelorarbeit zur Untersuchung von Gender Bias in BERT-basierten
-Hate-Speech-Klassifikationsmodellen.
+Dieses Repository enthält die Codebasis und Analyse-Notebooks für eine Bachelorarbeit zu Gender Bias in binären, BERT-basierten Hate-Speech-Klassifikatoren. Untersucht werden Gruppenunterschiede und die Reaktion von Modellvorhersagen auf kontrollierte Änderungen von Gender-Begriffen.
 
-## Projektziel
+## Projektübersicht
 
-Untersucht werden insbesondere:
+Die Experimentpipeline vergleicht eine Baseline mit drei Mitigation-Ansätzen:
 
-- eine Baseline ohne Bias-Mitigation
-- Pre-Processing durch Gender-Balancing
-- Data Augmentation durch Gender-Swapping
-- In-Processing durch Fairness Constraints
-- Performance-Metriken
-- Fairness-Metriken
-- Counterfactual Testing als zusätzliche Analyse
+- **Resampling:** Ausgleich der Gender-Gruppen innerhalb der Klassen.
+- **CDA (Counterfactual Data Augmentation):** Ergänzung geeigneter Trainingsbeispiele durch Gender-Swaps.
+- **CLP (Counterfactual Logit Pairing):** Zusatzverlust, der die Modell-Ausgaben für Original- und Counterfactual-Beispiele ähnlicher macht.
 
-## Modell
+Die Hauptläufe verwenden `bert-base-uncased` mit LoRA. Modell, Datensatz, Training, Evaluation und Mitigation werden aus YAML-Dateien zusammengesetzt. Die Ergebnisanalyse umfasst unter anderem Makro-F1, gruppenbezogene Performance- und Fehlerkennzahlen, Counterfactual-Metriken mit Bootstrap-Konfidenzintervallen sowie Performance-Fairness-Kurven.
 
-Als Ausgangspunkt ist `bert-base-uncased` vorgesehen. Der konkrete Modellname
-kann in den YAML-Konfigurationen geändert werden.
-
-## Repository-Struktur
+## Projektstruktur
 
 ```text
-gender-bias-hate-speech/
-│
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── configs/
-│   ├── baseline.yaml
-│   ├── balancing.yaml
-│   ├── gender_swap.yaml
-│   └── fairness_constraints.yaml
-│
-├── data/
-│   ├── raw/
-│   ├── interim/
-│   └── processed/
-│
-├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_gender_labeling.ipynb
-│   ├── 03_baseline.ipynb
-│   ├── 04_balancing.ipynb
-│   ├── 05_gender_swapping.ipynb
-│   ├── 06_fairness_constraints.ipynb
-│   └── 07_evaluation.ipynb
-│
-├── src/
-│   ├── data/
-│   ├── models/
-│   ├── training/
-│   └── evaluation/
-│
-├── models/
-│   ├── baseline/
-│   ├── balancing/
-│   ├── gender_swap/
-│   └── fairness_constraints/
-│
-├── results/
-│   ├── metrics/
-│   ├── confusion_matrices/
-│   ├── plots/
-│   └── tables/
-│
-└── docs/
+configs/       Modell-, Trainings-, Datensatz-, Evaluations- und Mitigation-Konfigurationen
+data/raw/      Lokale Eingabedaten (nicht alle Datensätze sind im Git-Repository enthalten)
+data/processed/ Gespeicherte Split-Zuordnungen und vorbereitete Daten
+docs/          Notebook- und Architektur-Dokumentation
+notebooks/     Experimente und nachgelagerte Analysen
+src/data/      Laden, Bereinigung, Gender-Labeling, Splits und Tokenisierung
+src/experiments/ Konfiguration, Versuchsplanung und Run-Steuerung
+src/mitigation/ Resampling, CDA und CLP
+src/training/  Modell, Trainer, Vorhersage und Loss-Diagnostik
+src/evaluation/ Klassifikation, Fairness, Counterfactuals, Bootstrap und Export
+results/       Generierte Run-Artefakte (lokal, nicht versioniert)
+tests/         Automatisierte Prüfungen
 ```
 
-## Empfohlener Workflow in Google Colab
+Eine detaillierte Darstellung der Verarbeitungsschritte steht in [docs/architecture.md](docs/architecture.md); die Aufgaben der Notebooks sind in [docs/notebooks.md](docs/notebooks.md) beschrieben.
 
-1. Repository klonen:
+## Systemvoraussetzungen
 
-```python
-!git clone https://github.com/DEIN-USERNAME/gender-bias-hate-speech.git
-%cd gender-bias-hate-speech
+- Python **3.10 oder neuer**; für eine reproduzierbare Umgebung empfiehlt sich eine eigene virtuelle Umgebung.
+- Git und JupyterLab oder Jupyter Notebook.
+- Genügend Speicherplatz für Datensatz, Modell-Cache und Run-Ausgaben. Die BERT-Gewichte werden beim ersten Lauf von Hugging Face geladen.
+- Für Training wird eine CUDA-fähige NVIDIA-GPU empfohlen. CPU-Ausführung ist möglich, kann bei den vorgesehenen Datensatzgrößen aber sehr langsam sein.
+- Zugriff auf die Datenquelle: Die Standardkonfiguration `configs/datasets/3D_combined.yaml` erwartet `data/raw/3DatasetsCombined.csv`. Weitere, nicht mitgelieferte oder eingeschränkte Datensätze müssen separat beschafft und in der passenden Datensatzkonfiguration eingetragen werden.
+
+Die zentralen Abhängigkeiten und die auf Megamouth verwendeten Versionen stehen in `requirements.txt`. PyTorch wird separat installiert, weil die passende Version von Betriebssystem, GPU und CUDA abhängt. Auf Megamouth ist `torch 2.1.1+cu121` bereits verfügbar.
+
+## Installation
+
+Im Repository-Stammverzeichnis (PowerShell-Beispiel):
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-2. Abhängigkeiten installieren:
+Installiere PyTorch separat passend zu deiner Hardware, bevor du die Experimente startest. Auf Megamouth wird die bereitgestellte Installation `torch 2.1.1+cu121` verwendet; in einer neuen Umgebung wählst du das passende Paket über die offizielle PyTorch-Installationsauswahl.
 
-```python
-!pip install -r requirements.txt
+Linux/macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-3. Einen GPU-Runtime-Typ in Colab aktivieren.
+Installiere PyTorch separat passend zu deiner Hardware, bevor du die Experimente startest. Auf Megamouth wird die bereitgestellte Installation `torch 2.1.1+cu121` verwendet; in einer neuen Umgebung wählst du das passende Paket über die offizielle PyTorch-Installationsauswahl.
 
-4. Ein Notebook aus `notebooks/` öffnen bzw. ausführen.
+Lege den verwendeten Datensatz am in der YAML-Datei angegebenen Ort ab oder passe `dataset.local.path` in einer eigenen bzw. angepassten Konfiguration an. Relative Daten- und Konfigurationspfade werden vom Projektstamm aus aufgelöst. Große Datensätze, Modellgewichte und Ergebnisse sollten nicht versehentlich eingecheckt werden.
 
-5. Große Datensätze und trainierte Modelle nicht ungeprüft in GitHub speichern.
-   Nutze dafür beispielsweise Google Drive oder einen geeigneten Artefakt-/Cloud-Speicher.
+## Ausführung
 
-## Reproduzierbarkeit
+1. Starte Jupyter im Repository-Stamm:
 
-Experimente sollten möglichst über die YAML-Dateien in `configs/` gesteuert werden.
-So können zentrale Trainingsparameter dokumentiert und zwischen Experimenten
-konsistent gehalten werden.
+   ```bash
+   jupyter lab
+   ```
 
-## Vor dem ersten Lauf
+2. Öffne `notebooks/run_experiments.ipynb`. Wähle dort den Experimentnamen, die Mitigationen, Seeds und Konfigurationsdateien aus.
+3. Prüfe den erzeugten Versuchsplan, bevor du die Trainingszelle ausführst. Mit `RUN_TEST=False` wird zunächst nur auf Trainings- und Validierungsdaten gearbeitet; Testauswertung sollte für die festgelegten Vergleichsläufe erfolgen.
+4. Jeder Aufruf erzeugt einen neuen Run unter `results/<experiment>/run_NNN/`. Die zusammengeführte Konfiguration und Split-Zuordnungen werden für diesen Lauf gespeichert.
+5. Für die Ergebnisanalyse nutze `bias_analysis.ipynb`, `performance_fairness_curve.ipynb` und bei mehreren Seeds `aggregate_seed_runs.ipynb`.
 
-Die vorbereiteten Python-Dateien enthalten bewusst noch Platzhalter bzw.
-einfache Ausgangsfunktionen. Dataset-spezifische Details, Gender-Labeling-Logik,
-Mitigation-Implementierungen und die konkrete Hugging-Face-Trainingskonfiguration
-müssen an den verwendeten Datensatz und das finale Studiendesign angepasst werden.
+Die zentrale Funktion ist `src.experiments.run.run_experiment(config, experiment_name)`. Experimente sollten über `build_experiment_plan` im Notebook vorbereitet werden; so werden Konfigurationsdateien konsistent zusammengesetzt und Runs nachvollziehbar benannt. Die Reihenfolge aktiver textbasierter Mitigationen ist Resampling, CDA und anschließend CLP.
 
-## GitHub-Hinweise
+## Konfiguration und Ergebnisse
 
-Die `.gitignore` verhindert standardmäßig das Einchecken großer bzw. generierter
-Dateien aus `data/`, `models/` und `results/`.
+Die Konfiguration ist modular aufgebaut:
 
-Die `.gitkeep`-Dateien sorgen dafür, dass die vorgesehenen Verzeichnisse trotz
-fehlender Dateien im Repository sichtbar bleiben.
+- `configs/bert_lora.yaml` oder `configs/bert_full_finetune.yaml`
+- `configs/training.yaml`
+- `configs/evaluation.yaml`
+- eine Datei unter `configs/datasets/`
+- eine oder mehrere Dateien unter `configs/mitigation/`
 
-## Status
+Ein Run speichert mindestens einen unveränderlichen `config.yaml`-Snapshot, Status- und Zusammenfassungsdateien, Trainings- und Validierungsmetriken sowie Mitigation- und Datenberichte. Je nach Evaluationseinstellung kommen Vorhersagen, gruppenbezogene Kennzahlen, Counterfactual-Auswertungen, Checkpoint-Auswertungen und Loss-Diagnostiken hinzu. Die wichtigsten Ausgabedateien und Kennzahlen sind in [docs/architecture.md](docs/architecture.md#run-ausgaben-und-wichtige-artefakte) erläutert.
 
-Projekt-Template für die Bachelorarbeit.
+## Daten und Reproduzierbarkeit
+
+- Datensatzspalten und Label-Mapping werden in der jeweiligen Dataset-YAML angegeben.
+- Die Standardpipeline bereinigt und labelt Gender-Begriffe, behandelt überlange Beispiele gemäß `tokenization.overlength_policy` und erstellt danach die Splits.
+- Splits werden mit Metadaten und Zuordnungen gesichert; identische bereinigte Texte werden demselben Split zugeordnet.
+- Trainings-Seeds und Split-Seed sind getrennte Einstellungen. In Seed-Vergleichen werden Einzelruns zunächst separat ausgewertet.
+- Der Run-Snapshot enthält Git-Commit und Dirty-Status, sofern Git verfügbar ist.
+
+## Hinweise
+
+- `evaluation.run_test` steuert, ob der Testsplit ausgewertet wird. Für Methodenauswahl und Hyperparameterentscheidungen ist der Validierungssplit vorgesehen.
+- Checkpoint-Fairnessauswertungen benötigen erhaltene Checkpoints; die Runner-Konfiguration weist auf inkompatible Einstellungen wie Early Stopping oder eine begrenzte Checkpoint-Aufbewahrung hin.
+- `loss_components.csv` und `loss_components.png` zeigen CE-, CLP- und Gesamt-Loss, wenn diese getrennt protokolliert wurden.
+- Die Experimente verwenden ein lexikonbasiertes, an ITS angelehntes Gender-Labeling. Die Gender-Gruppen sind Analysegruppen und bilden keine vollständige Erfassung von Geschlechtsidentität ab.

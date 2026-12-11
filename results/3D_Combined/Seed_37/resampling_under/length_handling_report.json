@@ -1,0 +1,9 @@
+{
+  "n_before": 48049,
+  "n_after": 48023,
+  "n_removed": 26,
+  "n_original_too_long": 26,
+  "n_changed_swaps_too_long": 24,
+  "n_removed_only_because_swap_too_long": 0,
+  "n_pairs_checked": 11596
+}

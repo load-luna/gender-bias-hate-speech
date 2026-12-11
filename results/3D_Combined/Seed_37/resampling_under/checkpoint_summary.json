@@ -1,0 +1,50 @@
+[
+  {
+    "epoch": 1.0,
+    "global_step": 1705,
+    "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-1705",
+    "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-1705",
+    "n_validation_examples": 4827,
+    "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+  },
+  {
+    "epoch": 2.0,
+    "global_step": 3410,
+    "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-3410",
+    "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-3410",
+    "n_validation_examples": 4827,
+    "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+  },
+  {
+    "epoch": 3.0,
+    "global_step": 5115,
+    "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-5115",
+    "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-5115",
+    "n_validation_examples": 4827,
+    "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+  },
+  {
+    "epoch": 4.0,
+    "global_step": 6820,
+    "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-6820",
+    "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-6820",
+    "n_validation_examples": 4827,
+    "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+  },
+  {
+    "epoch": 5.0,
+    "global_step": 8525,
+    "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-8525",
+    "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-8525",
+    "n_validation_examples": 4827,
+    "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+  },
+  {
+    "epoch": 6.0,
+    "global_step": 10230,
+    "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-10230",
+    "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-10230",
+    "n_validation_examples": 4827,
+    "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+  }
+]

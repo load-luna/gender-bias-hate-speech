@@ -1,0 +1,24 @@
+{
+  "n_empty_removed": 0,
+  "split_sizes": {
+    "train": 28794,
+    "validation": 4827,
+    "test": 14402
+  },
+  "length_handling": {
+    "n_before": 48049,
+    "n_after": 48023,
+    "n_removed": 26,
+    "n_original_too_long": 26,
+    "n_changed_swaps_too_long": 24,
+    "n_removed_only_because_swap_too_long": 0,
+    "n_pairs_checked": 11596
+  },
+  "dataset_analysis": {
+    "held_out_pairs": [],
+    "gender_class_distribution_file": "gender_class_distribution.csv",
+    "held_out_distribution_file": null
+  },
+  "n_train_after_preparation": 30310,
+  "n_validation_after_tokenization": 4827
+}

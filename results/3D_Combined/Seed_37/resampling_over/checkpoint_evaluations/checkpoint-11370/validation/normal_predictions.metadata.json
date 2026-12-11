@@ -1,0 +1,8 @@
+{
+  "class_names": {
+    "0": "neither",
+    "1": "hateful"
+  },
+  "id_scope": "Position within the same test split",
+  "metadata": {}
+}

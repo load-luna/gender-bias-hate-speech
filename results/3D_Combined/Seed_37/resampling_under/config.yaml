@@ -1,0 +1,118 @@
+model:
+  name: bert-base-uncased
+  is_fine_tuned: false
+  path: google-bert/bert-base-uncased
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.1
+  target_modules:
+  - query
+  - value
+  bias: none
+  task_type: SEQ_CLS
+  modules_to_save:
+  - classifier
+training:
+  learning_rate: 5.0e-05
+  batch_size: 16
+  epochs: 6
+  weight_decay: 0.01
+  warmup_steps: 500
+  seed: 37
+  metric_for_best_model: f1_macro
+  greater_is_better: true
+  load_best_model_at_end: true
+  full_determinism: false
+  early_stopping:
+    enabled: false
+    patience: 2
+    threshold: 0.0
+  fp16: false
+  bf16: false
+  gradient_accumulation_steps: 1
+  save_total_limit: null
+tokenization:
+  max_length: 512
+  overlength_policy: filter_pairs
+evaluation:
+  batch_size: 32
+  run_test: false
+  counterfactual_testing: true
+  validation_fairness: true
+  checkpoint_fairness: true
+  test_pairs: []
+dataset:
+  name: 3D_combined
+  config_name: null
+  text_column: text
+  label_column: label
+  gender_column: gender_label
+  source: local
+  local:
+    path: data/raw/3DatasetsCombined.csv
+  columns:
+    text: text
+    label: class
+  label_mapping:
+    mode: binary
+    num_labels: 2
+    mapping:
+      0: 0
+      1: 1
+    names:
+      0: neither
+      1: hateful
+  split:
+    directory: data/processed/splits/3D_combined
+    preprocessing_version: deep_clean_tweet
+    seed: 42
+    train_split_size: 0.6
+    validation_split_size: 0.1
+    test_split_size: 0.3
+mitigation:
+  resampling:
+    enabled: true
+    strategy: under
+    target_gender:
+    - 0
+    - 1
+    class_id:
+    - 0
+    - 1
+    seed: 37
+  cda:
+    enabled: false
+    target_gender:
+    - 0
+    - 1
+    - 2
+    exclude_grammar_uncertain: true
+    seed: 37
+  clp:
+    enabled: false
+    clp_lambda: 0.1
+    target_gender:
+    - 0
+    - 1
+    - 2
+    exclude_grammar_uncertain: true
+    class_ids: null
+    compute_pairing_at_zero: false
+  held_out_gender_terms:
+    enabled: false
+    pairs: []
+run:
+  experiment: final-1_resampling_hp002_seed37
+  run_id: run_001
+  created_at_utc: '2026-12-09T04:51:44.887856+00:00'
+  config_sources:
+  - configs/bert_lora.yaml
+  - configs/training.yaml
+  - configs/evaluation.yaml
+  - configs/datasets/3D_combined.yaml
+  - configs/mitigation/resampling.yaml
+  - configs/mitigation/held_out_gender_terms.yaml
+  git_commit: null
+  git_dirty: null

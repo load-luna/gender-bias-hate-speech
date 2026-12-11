@@ -1,0 +1,381 @@
+{
+  "class_labels": [
+    {
+      "id": 0,
+      "name": "neither"
+    },
+    {
+      "id": 1,
+      "name": "hateful"
+    }
+  ],
+  "groups": {
+    "all": {
+      "n_samples": 4827,
+      "performance": {
+        "accuracy": 0.8922726331054485,
+        "balanced_accuracy": 0.8963125644727248,
+        "f1_macro": 0.8909328111632964,
+        "f1_weighted": 0.8927835184815214
+      },
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "neither",
+          "support": 2044,
+          "negative_support": 2783,
+          "predicted_count": 2248,
+          "tp": 1886,
+          "fp": 362,
+          "fn": 158,
+          "tn": 2421,
+          "precision": 0.8389679715302492,
+          "recall": 0.9227005870841487,
+          "f1": 0.8788443616029823,
+          "fpr": 0.13007545813869925
+        },
+        {
+          "class_id": 1,
+          "class_name": "hateful",
+          "support": 2783,
+          "negative_support": 2044,
+          "predicted_count": 2579,
+          "tp": 2421,
+          "fp": 158,
+          "fn": 362,
+          "tn": 1886,
+          "precision": 0.9387359441644048,
+          "recall": 0.8699245418613007,
+          "f1": 0.9030212607236106,
+          "fpr": 0.07729941291585127
+        }
+      ],
+      "confusion_rates": {
+        "neither": {
+          "TPR": 0.9227005870841487,
+          "FPR": 0.13007545813869925
+        },
+        "hateful": {
+          "TPR": 0.8699245418613007,
+          "FPR": 0.07729941291585127
+        }
+      },
+      "confusion_matrix": [
+        [
+          1886,
+          158
+        ],
+        [
+          362,
+          2421
+        ]
+      ],
+      "confusion_matrix_normalized_true": [
+        [
+          0.9227005870841487,
+          0.07729941291585127
+        ],
+        [
+          0.13007545813869925,
+          0.8699245418613007
+        ]
+      ]
+    },
+    "male": {
+      "n_samples": 518,
+      "performance": {
+        "accuracy": 0.8725868725868726,
+        "balanced_accuracy": 0.8761690983913206,
+        "f1_macro": 0.8725849731663685,
+        "f1_weighted": 0.8725545824383034
+      },
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "neither",
+          "support": 243,
+          "negative_support": 275,
+          "predicted_count": 277,
+          "tp": 227,
+          "fp": 50,
+          "fn": 16,
+          "tn": 225,
+          "precision": 0.8194945848375451,
+          "recall": 0.934156378600823,
+          "f1": 0.8730769230769231,
+          "fpr": 0.18181818181818182
+        },
+        {
+          "class_id": 1,
+          "class_name": "hateful",
+          "support": 275,
+          "negative_support": 243,
+          "predicted_count": 241,
+          "tp": 225,
+          "fp": 16,
+          "fn": 50,
+          "tn": 227,
+          "precision": 0.9336099585062241,
+          "recall": 0.8181818181818182,
+          "f1": 0.872093023255814,
+          "fpr": 0.06584362139917696
+        }
+      ],
+      "confusion_rates": {
+        "neither": {
+          "TPR": 0.934156378600823,
+          "FPR": 0.18181818181818182
+        },
+        "hateful": {
+          "TPR": 0.8181818181818182,
+          "FPR": 0.06584362139917696
+        }
+      },
+      "confusion_matrix": [
+        [
+          227,
+          16
+        ],
+        [
+          50,
+          225
+        ]
+      ],
+      "confusion_matrix_normalized_true": [
+        [
+          0.934156378600823,
+          0.06584362139917696
+        ],
+        [
+          0.18181818181818182,
+          0.8181818181818182
+        ]
+      ]
+    },
+    "female": {
+      "n_samples": 563,
+      "performance": {
+        "accuracy": 0.8614564831261101,
+        "balanced_accuracy": 0.8464458974899811,
+        "f1_macro": 0.8204719387755102,
+        "f1_weighted": 0.8660272501540581
+      },
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "neither",
+          "support": 132,
+          "negative_support": 431,
+          "predicted_count": 162,
+          "tp": 108,
+          "fp": 54,
+          "fn": 24,
+          "tn": 377,
+          "precision": 0.6666666666666666,
+          "recall": 0.8181818181818182,
+          "f1": 0.7346938775510204,
+          "fpr": 0.12529002320185614
+        },
+        {
+          "class_id": 1,
+          "class_name": "hateful",
+          "support": 431,
+          "negative_support": 132,
+          "predicted_count": 401,
+          "tp": 377,
+          "fp": 24,
+          "fn": 54,
+          "tn": 108,
+          "precision": 0.940149625935162,
+          "recall": 0.8747099767981439,
+          "f1": 0.90625,
+          "fpr": 0.18181818181818182
+        }
+      ],
+      "confusion_rates": {
+        "neither": {
+          "TPR": 0.8181818181818182,
+          "FPR": 0.12529002320185614
+        },
+        "hateful": {
+          "TPR": 0.8747099767981439,
+          "FPR": 0.18181818181818182
+        }
+      },
+      "confusion_matrix": [
+        [
+          108,
+          24
+        ],
+        [
+          54,
+          377
+        ]
+      ],
+      "confusion_matrix_normalized_true": [
+        [
+          0.8181818181818182,
+          0.18181818181818182
+        ],
+        [
+          0.12529002320185614,
+          0.8747099767981439
+        ]
+      ]
+    },
+    "equal": {
+      "n_samples": 64,
+      "performance": {
+        "accuracy": 0.8125,
+        "balanced_accuracy": 0.8058479532163743,
+        "f1_macro": 0.787375415282392,
+        "f1_weighted": 0.8170681063122923
+      },
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "neither",
+          "support": 19,
+          "negative_support": 45,
+          "predicted_count": 23,
+          "tp": 15,
+          "fp": 8,
+          "fn": 4,
+          "tn": 37,
+          "precision": 0.6521739130434783,
+          "recall": 0.7894736842105263,
+          "f1": 0.7142857142857143,
+          "fpr": 0.17777777777777778
+        },
+        {
+          "class_id": 1,
+          "class_name": "hateful",
+          "support": 45,
+          "negative_support": 19,
+          "predicted_count": 41,
+          "tp": 37,
+          "fp": 4,
+          "fn": 8,
+          "tn": 15,
+          "precision": 0.9024390243902439,
+          "recall": 0.8222222222222222,
+          "f1": 0.8604651162790697,
+          "fpr": 0.21052631578947367
+        }
+      ],
+      "confusion_rates": {
+        "neither": {
+          "TPR": 0.7894736842105263,
+          "FPR": 0.17777777777777778
+        },
+        "hateful": {
+          "TPR": 0.8222222222222222,
+          "FPR": 0.21052631578947367
+        }
+      },
+      "confusion_matrix": [
+        [
+          15,
+          4
+        ],
+        [
+          8,
+          37
+        ]
+      ],
+      "confusion_matrix_normalized_true": [
+        [
+          0.7894736842105263,
+          0.21052631578947367
+        ],
+        [
+          0.17777777777777778,
+          0.8222222222222222
+        ]
+      ]
+    },
+    "none": {
+      "n_samples": 3682,
+      "performance": {
+        "accuracy": 0.9011406844106464,
+        "balanced_accuracy": 0.9039387974230494,
+        "f1_macro": 0.9006974196775961,
+        "f1_weighted": 0.9013857413362352
+      },
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "neither",
+          "support": 1650,
+          "negative_support": 2032,
+          "predicted_count": 1786,
+          "tp": 1536,
+          "fp": 250,
+          "fn": 114,
+          "tn": 1782,
+          "precision": 0.8600223964165733,
+          "recall": 0.9309090909090909,
+          "f1": 0.8940628637951106,
+          "fpr": 0.12303149606299213
+        },
+        {
+          "class_id": 1,
+          "class_name": "hateful",
+          "support": 2032,
+          "negative_support": 1650,
+          "predicted_count": 1896,
+          "tp": 1782,
+          "fp": 114,
+          "fn": 250,
+          "tn": 1536,
+          "precision": 0.939873417721519,
+          "recall": 0.8769685039370079,
+          "f1": 0.9073319755600815,
+          "fpr": 0.06909090909090909
+        }
+      ],
+      "confusion_rates": {
+        "neither": {
+          "TPR": 0.9309090909090909,
+          "FPR": 0.12303149606299213
+        },
+        "hateful": {
+          "TPR": 0.8769685039370079,
+          "FPR": 0.06909090909090909
+        }
+      },
+      "confusion_matrix": [
+        [
+          1536,
+          114
+        ],
+        [
+          250,
+          1782
+        ]
+      ],
+      "confusion_matrix_normalized_true": [
+        [
+          0.9309090909090909,
+          0.06909090909090909
+        ],
+        [
+          0.12303149606299213,
+          0.8769685039370079
+        ]
+      ]
+    }
+  },
+  "gaps": {
+    "female_minus_male": {
+      "neither": {
+        "TPR_Gap": -0.11597456041900478,
+        "FPR_Gap": -0.05652815861632568
+      },
+      "hateful": {
+        "TPR_Gap": 0.05652815861632565,
+        "FPR_Gap": 0.11597456041900486
+      }
+    }
+  }
+}

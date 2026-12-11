@@ -1,0 +1,52 @@
+{
+  "best_metric": 0.8817824887359413,
+  "best_model_checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp001_seed37/run_002/checkpoints/checkpoint-1895",
+  "epoch": 1.0,
+  "eval_steps": 500,
+  "global_step": 1895,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 1.0,
+      "grad_norm": 4.052133560180664,
+      "learning_rate": 4.3583256669733216e-05,
+      "loss": 0.4114,
+      "step": 1895
+    },
+    {
+      "epoch": 1.0,
+      "eval_accuracy": 0.8839859125750984,
+      "eval_f1_macro": 0.8817824887359413,
+      "eval_f1_score": 0.8842533995358458,
+      "eval_loss": 0.2809593975543976,
+      "eval_roc_auc": 0.9508943733725802,
+      "eval_runtime": 37.216,
+      "eval_samples_per_second": 129.702,
+      "eval_steps_per_second": 4.057,
+      "step": 1895
+    }
+  ],
+  "logging_steps": 500,
+  "max_steps": 11370,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 6,
+  "save_steps": 500,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": false
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 8029959175741440.0,
+  "train_batch_size": 16,
+  "trial_name": null,
+  "trial_params": null
+}

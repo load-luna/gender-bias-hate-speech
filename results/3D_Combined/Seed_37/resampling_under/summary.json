@@ -1,0 +1,116 @@
+{
+  "experiment_name": "final-1_resampling_hp002_seed37",
+  "run_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001",
+  "validation_metrics": {
+    "eval_loss": 0.2584359645843506,
+    "eval_accuracy": 0.8995235135695049,
+    "eval_f1_score": 0.8996082571858035,
+    "eval_f1_macro": 0.8972887930211861,
+    "eval_roc_auc": 0.9611474264000117,
+    "eval_runtime": 37.1402,
+    "eval_samples_per_second": 129.967,
+    "eval_steps_per_second": 4.066,
+    "epoch": 6.0
+  },
+  "checkpoint_summary": [
+    {
+      "epoch": 1.0,
+      "global_step": 1705,
+      "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-1705",
+      "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-1705",
+      "n_validation_examples": 4827,
+      "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+    },
+    {
+      "epoch": 2.0,
+      "global_step": 3410,
+      "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-3410",
+      "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-3410",
+      "n_validation_examples": 4827,
+      "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+    },
+    {
+      "epoch": 3.0,
+      "global_step": 5115,
+      "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-5115",
+      "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-5115",
+      "n_validation_examples": 4827,
+      "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+    },
+    {
+      "epoch": 4.0,
+      "global_step": 6820,
+      "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-6820",
+      "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-6820",
+      "n_validation_examples": 4827,
+      "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+    },
+    {
+      "epoch": 5.0,
+      "global_step": 8525,
+      "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-8525",
+      "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-8525",
+      "n_validation_examples": 4827,
+      "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+    },
+    {
+      "epoch": 6.0,
+      "global_step": 10230,
+      "checkpoint": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoints/checkpoint-10230",
+      "evaluation_dir": "/home/rjeissin/gender-bias-hate-speech/results/final-1_resampling_hp002_seed37/run_001/checkpoint_evaluations/checkpoint-10230",
+      "n_validation_examples": 4827,
+      "pair_ids_sha256": "35e09568e7db06ee92671bff8c305a03b905f3998b46180b254e3e61d5927da9"
+    }
+  ],
+  "mitigation_reports": [
+    {
+      "method": "balance_gender_within_class",
+      "sampling_strategy": "under",
+      "seed": 37,
+      "target_gender": [
+        0,
+        1
+      ],
+      "n_before": 28794,
+      "n_held_out_unchanged": 0,
+      "groups": [
+        {
+          "class_id": 0,
+          "gender_label": 0,
+          "n_before": 1511,
+          "n_after": 870,
+          "n_added": 0,
+          "n_removed": 641
+        },
+        {
+          "class_id": 0,
+          "gender_label": 1,
+          "n_before": 870,
+          "n_after": 870,
+          "n_added": 0,
+          "n_removed": 0
+        },
+        {
+          "class_id": 1,
+          "gender_label": 0,
+          "n_before": 1615,
+          "n_after": 1615,
+          "n_added": 0,
+          "n_removed": 0
+        },
+        {
+          "class_id": 1,
+          "gender_label": 1,
+          "n_before": 2490,
+          "n_after": 1615,
+          "n_added": 0,
+          "n_removed": 875
+        }
+      ],
+      "n_after": 27278,
+      "n_added": 0,
+      "n_removed": 1516,
+      "stage": "resampling"
+    }
+  ]
+}

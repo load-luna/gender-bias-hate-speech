@@ -1,0 +1,8 @@
+{
+  "assignments_path_relative_to_run": "../../../data/processed/splits/3D_combined/split_assignments.csv",
+  "assignments_sha256": "4f49aa1412153ff5064ee2ad8eebc5c63b732eb88fcfb20fef31b99f81185aa1",
+  "dataset_sha256": "e9f9f6830db262ca8899834e1dce328e3b438f6f94cedd98dcdf18cacfcc91b4",
+  "metadata_path_relative_to_run": "../../../data/processed/splits/3D_combined/metadata.json",
+  "metadata_sha256": "e186cabaf4230327c37835c03b1983a2fcb0eab51455d52e60cbe77ea16a1a9f",
+  "split_version": "3D_combined"
+}

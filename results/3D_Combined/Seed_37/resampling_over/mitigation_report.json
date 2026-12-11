@@ -1,0 +1,51 @@
+[
+  {
+    "method": "balance_gender_within_class",
+    "sampling_strategy": "over",
+    "seed": 37,
+    "target_gender": [
+      0,
+      1
+    ],
+    "n_before": 28794,
+    "n_held_out_unchanged": 0,
+    "groups": [
+      {
+        "class_id": 0,
+        "gender_label": 0,
+        "n_before": 1511,
+        "n_after": 1511,
+        "n_added": 0,
+        "n_removed": 0
+      },
+      {
+        "class_id": 0,
+        "gender_label": 1,
+        "n_before": 870,
+        "n_after": 1511,
+        "n_added": 641,
+        "n_removed": 0
+      },
+      {
+        "class_id": 1,
+        "gender_label": 0,
+        "n_before": 1615,
+        "n_after": 2490,
+        "n_added": 875,
+        "n_removed": 0
+      },
+      {
+        "class_id": 1,
+        "gender_label": 1,
+        "n_before": 2490,
+        "n_after": 2490,
+        "n_added": 0,
+        "n_removed": 0
+      }
+    ],
+    "n_after": 30310,
+    "n_added": 1516,
+    "n_removed": 0,
+    "stage": "resampling"
+  }
+]

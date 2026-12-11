@@ -1,0 +1,7 @@
+group,n_samples,gender_label_flip,prediction_flip,gender_label_rate,prediction_flip_rate,new_error,fix_error,stays_error
+all,4827,1081,60,0.22394862233271182,0.012430080795525171,40,20,0
+all_with_gender_terms,1145,1081,60,0.9441048034934498,0.05240174672489083,40,20,0
+male_to_female,518,518,37,1.0,0.07142857142857142,29,8,0
+female_to_male,563,563,23,1.0,0.04085257548845471,11,12,0
+equal_to_equal,64,0,0,0.0,0.0,0,0,0
+other,3682,0,0,0.0,0.0,0,0,0

@@ -1,0 +1,40 @@
+{
+  "assignments_sha256": "4f49aa1412153ff5064ee2ad8eebc5c63b732eb88fcfb20fef31b99f81185aa1",
+  "class_counts": {
+    "test": {
+      "0": 5996,
+      "1": 8406
+    },
+    "train": {
+      "0": 12223,
+      "1": 16571
+    },
+    "validation": {
+      "0": 2044,
+      "1": 2783
+    }
+  },
+  "conflicting_text_groups": 62,
+  "created_at_utc": "2026-12-08T19:13:30.323197+00:00",
+  "duplicate_policy": "Keep all rows; exact prepared text stays in one split, even with conflicting labels.",
+  "preprocessing_version": "deep_clean_tweet",
+  "row_counts": {
+    "test": 14402,
+    "train": 28794,
+    "validation": 4827
+  },
+  "signature": {
+    "dataset_sha256": "e9f9f6830db262ca8899834e1dce328e3b438f6f94cedd98dcdf18cacfcc91b4",
+    "fractions": {
+      "test": 0.3,
+      "train": 0.6,
+      "validation": 0.1
+    },
+    "method": "nested StratifiedGroupKFold by task label; exact prepared text groups; no gender stratification",
+    "preprocessing_version": "deep_clean_tweet",
+    "schema_version": 1,
+    "seed": 42
+  },
+  "source_path": "data/raw/3DatasetsCombined.csv",
+  "source_sha256": "03ccc4267c8dcaafac91fcb4437f1a0633bbdaf0f896a13ce2b3c4fdb2685a46"
+}
