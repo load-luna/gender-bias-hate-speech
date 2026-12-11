@@ -36,6 +36,8 @@ data/raw/*
 # Generated results
 results/*
 
+!results/3D_Combined/Seed_37/resampling_over
+!results/3D_Combined/Seed_37/resampling_under
 # Logs
 logs/
 *.log
